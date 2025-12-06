@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Esfuerzo Normal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Simulador de Esfuerzo Normal</h1>
+            <p>Calcula el esfuerzo normal (σ) en una sección circular</p>
+        </header>
+        
+        <section class="card">
+            <h2>Variables de Entrada</h2>
+            
+            <div class="input-group">
+                <div class="input-label">
+                    <span>Fuerza Aplicada (F)</span>
+                    <span class="input-value" id="valorFuerza">25000 N</span>
+                </div>
+                <input type="range" 
+                       id="sliderFuerza" 
+                       class="slider" 
+                       min="1000" 
+                       max="50000" 
+                       value="25000" 
+                       step="100">
+                <div class="range-labels">
+                    <span>1,000 N</span>
+                    <span>50,000 N</span>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <div class="input-label">
+                    <span>Diámetro de la Barra (D)</span>
+                    <span class="input-value" id="valorDiametro">50 mm</span>
+                </div>
+                <input type="range" 
+                       id="sliderDiametro" 
+                       class="slider" 
+                       min="5" 
+                       max="100" 
+                       value="50" 
+                       step="1">
+                <div class="range-labels">
+                    <span>5 mm</span>
+                    <span>100 mm</span>
+                </div>
+            </div>
+            
+            <button class="btn-calcular" id="btnCalcular">
+                Calcular Esfuerzo
+            </button>
+        </section>
+        
+        <section class="card">
+            <h2>Resultado del Cálculo</h2>
+            
+            <div class="resultado-container">
+                <div class="resultado-valor">
+                    <div class="resultado-numero" id="resultadoEsfuerzo">--</div>
+                    <div class="resultado-unidad">MPa (MegaPascal)</div>
+                </div>
+                
+                <div class="semaforo inactivo" id="semaforo">
+                    <span id="textoSemaforo">--</span>
+                </div>
+            </div>
+            
+            <div class="leyenda">
+                <div class="leyenda-item">
+                    <div class="leyenda-color verde"></div>
+                    <span>Seguro (&lt; 150 MPa)</span>
+                </div>
+                <div class="leyenda-item">
+                    <div class="leyenda-color amarillo"></div>
+                    <span>Precaución (150-200 MPa)</span>
+                </div>
+                <div class="leyenda-item">
+                    <div class="leyenda-color rojo"></div>
+                    <span>Crítico (≥ 200 MPa)</span>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h2>Gráfico: Esfuerzo vs Diámetro</h2>
+            <p style="color: #888; margin-bottom: 15px; font-size: 0.9rem;">
+                Muestra cómo varía el esfuerzo al cambiar el diámetro (con fuerza fija)
+            </p>
+            
+            <div class="chart-container">
+                <canvas id="graficoEsfuerzo"></canvas>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h2>Fórmulas Utilizadas</h2>
+            <div class="formulas">
+                <div class="formula">A = π × D² / 4</div>
+                <div class="formula">σ = F / A</div>
+            </div>
+            <p style="color: #888; text-align: center; margin-top: 15px; font-size: 0.9rem;">
+                Donde: F = Fuerza (N), D = Diámetro (mm), A = Área (mm²), σ = Esfuerzo (MPa)
+            </p>
+        </section>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
